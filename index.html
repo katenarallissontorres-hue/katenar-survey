@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katenar Business Club — Service Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     KATENAR SURVEY — EDITABLE CONFIGURATION
+     To remove a question: delete the entire
+     <div class="question-block"> ... </div> block
+     To add a question: duplicate a block and
+     change the label, name, and input type
+     ============================================= */
+
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --light-gray: #E8E8E8;
+    --teal-bright: #07e2ac;
+    --teal-dark: #065640;
+    --forest: #022d26;
+    --sea: #008d6a;
+    --gray-mid: #8e8f8f;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--forest);
+    font-family: var(--font-body);
+    color: var(--white);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    background: var(--black);
+    padding: 36px 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--teal-dark);
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .logo-text span {
+    color: var(--teal-bright);
+  }
+
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--black) 0%, var(--forest) 60%, var(--teal-dark) 100%);
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(7, 226, 172, 0.12);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(7, 226, 172, 0.08);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 20px;
+    max-width: 620px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal-bright);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--light-gray);
+    max-width: 480px;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  /* ---- FORM CONTAINER ---- */
+  .form-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 48px 80px;
+  }
+
+  /* ---- SECTION LABEL ---- */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 32px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(7, 226, 172, 0.2);
+  }
+
+  /* ---- QUESTION BLOCKS ---- */
+  .question-block {
+    margin-bottom: 40px;
+  }
+
+  label.q-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .q-hint {
+    font-size: 12px;
+    color: var(--gray-mid);
+    font-weight: 300;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---- TEXT INPUTS ---- */
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  textarea,
+  select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="date"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--teal-bright);
+    background: rgba(7, 226, 172, 0.05);
+  }
+
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  textarea { resize: vertical; min-height: 100px; }
+
+  select option { background: var(--forest); color: var(--white); }
+
+  /* ---- STAR RATING ---- */
+  .star-group {
+    display: flex;
+    gap: 6px;
+    flex-direction: row-reverse;
+    width: fit-content;
+  }
+
+  .star-group input { display: none; }
+
+  .star-group label {
+    font-size: 32px;
+    color: rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+    margin-bottom: 0;
+    font-family: inherit;
+    font-size: 28px;
+  }
+
+  .star-group label:hover,
+  .star-group label:hover ~ label,
+  .star-group input:checked ~ label {
+    color: var(--teal-bright);
+    transform: scale(1.1);
+  }
+
+  /* ---- RADIO / CHECKBOX PILLS ---- */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pill-group input { display: none; }
+
+  .pill-group label {
+    padding: 9px 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    transition: all 0.18s;
+    margin-bottom: 0;
+    font-family: var(--font-body);
+  }
+
+  .pill-group input:checked + label {
+    background: var(--teal-bright);
+    border-color: var(--teal-bright);
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  .pill-group label:hover {
+    border-color: var(--teal-bright);
+    color: var(--white);
+  }
+
+  /* ---- NPS SCALE ---- */
+  .nps-scale {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nps-scale input { display: none; }
+
+  .nps-scale label {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 0;
+    font-family: var(--font-body);
+  }
+
+  .nps-scale input:checked + label {
+    background: var(--teal-bright);
+    border-color: var(--teal-bright);
+    color: var(--black);
+  }
+
+  .nps-scale label:hover {
+    border-color: rgba(7, 226, 172, 0.5);
+    color: var(--white);
+  }
+
+  .nps-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--gray-mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 48px 0;
+  }
+
+  /* ---- SUBMIT ---- */
+  .submit-area {
+    text-align: center;
+    padding-top: 12px;
+  }
+
+  .submit-btn {
+    background: var(--teal-bright);
+    color: var(--black);
+    border: none;
+    padding: 18px 56px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .submit-btn:hover {
+    background: #05c497;
+    transform: translateY(-1px);
+  }
+
+  .submit-note {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--gray-mid);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- SUCCESS STATE ---- */
+  #success-msg {
+    display: none;
+    text-align: center;
+    padding: 80px 48px;
+  }
+
+  #success-msg .check {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+
+  #success-msg h2 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  #success-msg p {
+    color: var(--gray-mid);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .header { padding: 24px 24px; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .hero { padding: 48px 24px 40px; }
+    .form-wrap { padding: 40px 24px 60px; }
+    .nps-scale label { width: 36px; height: 36px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="logo-text">Kate<span>n</span>ar</div>
+  <div class="header-tag">Business Club</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-eyebrow">Member Feedback</div>
+  <h1>How was your<br><em>experience</em> with us?</h1>
+  <p class="hero-desc">Your feedback helps us elevate every detail of our service. This survey takes less than 3 minutes.</p>
+</div>
+
+<!-- ===== FORM ===== -->
+<div class="form-wrap">
+  <form id="survey-form">
+
+    <!-- ── SECTION 1: ABOUT YOU ── -->
+    <div class="section-label">About You</div>
+
+    <!-- Q1: Name -->
+    <div class="question-block">
+      <label class="q-label" for="q-name">Full Name</label>
+      <input type="text" id="q-name" name="full_name" placeholder="Your full name" required>
+    </div>
+
+    <!-- Q2: Company -->
+    <div class="question-block">
+      <label class="q-label" for="q-company">Company Name</label>
+      <input type="text" id="q-company" name="company_name" placeholder="Your company">
+    </div>
+
+    <!-- Q3: Email -->
+    <div class="question-block">
+      <label class="q-label" for="q-email">Email Address</label>
+      <input type="email" id="q-email" name="email" placeholder="you@company.com" required>
+    </div>
+
+    <!-- Q4: Membership Tier -->
+    <div class="question-block">
+      <label class="q-label">Membership Tier</label>
+      <div class="q-hint">Select your current plan</div>
+      <div class="pill-group">
+        <input type="radio" name="membership_tier" id="tier-gold" value="Gold">
+        <label for="tier-gold">Gold</label>
+        <input type="radio" name="membership_tier" id="tier-platinum" value="Platinum">
+        <label for="tier-platinum">Platinum</label>
+        <input type="radio" name="membership_tier" id="tier-titanium" value="Titanium">
+        <label for="tier-titanium">Titanium</label>
+      </div>
+    </div>
+
+    <!-- Q5: Service Used -->
+    <div class="question-block">
+      <label class="q-label">Which service did you use?</label>
+      <div class="q-hint">Select all that apply</div>
+      <div class="pill-group">
+        <input type="checkbox" name="service_used" id="svc-meeting" value="Meeting Room">
+        <label for="svc-meeting">Meeting Room</label>
+        <input type="checkbox" name="service_used" id="svc-golf" value="Golf Lounge">
+        <label for="svc-golf">Golf Lounge</label>
+        <input type="checkbox" name="service_used" id="svc-smoke" value="Smoke Room">
+        <label for="svc-smoke">Smoke Room</label>
+        <input type="checkbox" name="service_used" id="svc-dining" value="Dining Room">
+        <label for="svc-dining">Dinning Room</label>
+        <input type="checkbox" name="service_used" id="svc-spa" value="SPA">
+        <label for="svc-spa">SPA</label>
+	<input type="checkbox" name="service_used" id="svc-game" value="Game Room">
+	<label for="svc-game">Game Room</label>
+
+      </div>
+    </div>
+
+    <!-- Q6: Date of Service -->
+    <div class="question-block">
+      <label class="q-label" for="q-date">Date of Service</label>
+      <input type="date" id="q-date" name="service_date">
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 2: SATISFACTION ── -->
+    <div class="section-label">Your Experience</div>
+
+    <!-- Q7: Overall Rating -->
+    <div class="question-block">
+      <label class="q-label">Overall satisfaction with the service</label>
+      <div class="q-hint">1 star = Poor &nbsp;·&nbsp; 5 stars = Excellent</div>
+      <div class="star-group">
+        <input type="radio" name="rating_overall" id="star5" value="5"><label for="star5">★</label>
+        <input type="radio" name="rating_overall" id="star4" value="4"><label for="star4">★</label>
+        <input type="radio" name="rating_overall" id="star3" value="3"><label for="star3">★</label>
+        <input type="radio" name="rating_overall" id="star2" value="2"><label for="star2">★</label>
+        <input type="radio" name="rating_overall" id="star1" value="1"><label for="star1">★</label>
+      </div>
+    </div>
+
+    <!-- Q8: Facilities Rating -->
+    <div class="question-block">
+      <label class="q-label">Quality of facilities & spaces</label>
+      <div class="q-hint">1 star = Poor &nbsp;·&nbsp; 5 stars = Excellent</div>
+      <div class="star-group">
+        <input type="radio" name="rating_facilities" id="fac5" value="5"><label for="fac5">★</label>
+        <input type="radio" name="rating_facilities" id="fac4" value="4"><label for="fac4">★</label>
+        <input type="radio" name="rating_facilities" id="fac3" value="3"><label for="fac3">★</label>
+        <input type="radio" name="rating_facilities" id="fac2" value="2"><label for="fac2">★</label>
+        <input type="radio" name="rating_facilities" id="fac1" value="1"><label for="fac1">★</label>
+      </div>
+    </div>
+
+    <!-- Q9: Staff Rating -->
+    <div class="question-block">
+      <label class="q-label">Staff attentiveness & professionalism</label>
+      <div class="q-hint">1 star = Poor &nbsp;·&nbsp; 5 stars = Excellent</div>
+      <div class="star-group">
+        <input type="radio" name="rating_staff" id="stf5" value="5"><label for="stf5">★</label>
+        <input type="radio" name="rating_staff" id="stf4" value="4"><label for="stf4">★</label>
+        <input type="radio" name="rating_staff" id="stf3" value="3"><label for="stf3">★</label>
+        <input type="radio" name="rating_staff" id="stf2" value="2"><label for="stf2">★</label>
+        <input type="radio" name="rating_staff" id="stf1" value="1"><label for="stf1">★</label>
+      </div>
+    </div>
+
+    <!-- Q10: Value for Money -->
+    <div class="question-block">
+      <label class="q-label">Value for money</label>
+      <div class="q-hint">1 star = Poor &nbsp;·&nbsp; 5 stars = Excellent</div>
+      <div class="star-group">
+        <input type="radio" name="rating_value" id="val5" value="5"><label for="val5">★</label>
+        <input type="radio" name="rating_value" id="val4" value="4"><label for="val4">★</label>
+        <input type="radio" name="rating_value" id="val3" value="3"><label for="val3">★</label>
+        <input type="radio" name="rating_value" id="val2" value="2"><label for="val2">★</label>
+        <input type="radio" name="rating_value" id="val1" value="1"><label for="val1">★</label>
+      </div>
+    </div>
+
+    <!-- Q11: Reservation Process -->
+    <div class="question-block">
+      <label class="q-label">How easy was the reservation process?</label>
+      <div class="pill-group">
+        <input type="radio" name="booking_ease" id="be-very-easy" value="Very Easy">
+        <label for="be-very-easy">Very Easy</label>
+        <input type="radio" name="booking_ease" id="be-easy" value="Easy">
+        <label for="be-easy">Easy</label>
+        <input type="radio" name="booking_ease" id="be-neutral" value="Neutral">
+        <label for="be-neutral">Neutral</label>
+        <input type="radio" name="booking_ease" id="be-difficult" value="Difficult">
+        <label for="be-difficult">Difficult</label>
+        <input type="radio" name="booking_ease" id="be-very-difficult" value="Very Difficult">
+        <label for="be-very-difficult">Very Difficult</label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 3: LOYALTY ── -->
+    <div class="section-label">Loyalty & Referral</div>
+
+    <!-- Q12: NPS -->
+    <div class="question-block">
+      <label class="q-label">How likely are you to recommend Katenar Business Club to a colleague or friend?</label>
+      <div class="q-hint">0 = Not at all likely &nbsp;·&nbsp; 10 = Extremely likely</div>
+      <div class="nps-scale">
+        <input type="radio" name="nps" id="nps0" value="0"><label for="nps0">0</label>
+        <input type="radio" name="nps" id="nps1" value="1"><label for="nps1">1</label>
+        <input type="radio" name="nps" id="nps2" value="2"><label for="nps2">2</label>
+        <input type="radio" name="nps" id="nps3" value="3"><label for="nps3">3</label>
+        <input type="radio" name="nps" id="nps4" value="4"><label for="nps4">4</label>
+        <input type="radio" name="nps" id="nps5" value="5"><label for="nps5">5</label>
+        <input type="radio" name="nps" id="nps6" value="6"><label for="nps6">6</label>
+        <input type="radio" name="nps" id="nps7" value="7"><label for="nps7">7</label>
+        <input type="radio" name="nps" id="nps8" value="8"><label for="nps8">8</label>
+        <input type="radio" name="nps" id="nps9" value="9"><label for="nps9">9</label>
+        <input type="radio" name="nps" id="nps10" value="10"><label for="nps10">10</label>
+      </div>
+      <div class="nps-labels">
+        <span>Not likely</span>
+        <span>Extremely likely</span>
+      </div>
+    </div>
+
+    <!-- Q13: Plan to Renew -->
+    <div class="question-block">
+      <label class="q-label">Do you plan to renew or book again with us?</label>
+      <div class="pill-group">
+        <input type="radio" name="renewal_intent" id="ri-yes" value="Yes, definitely">
+        <label for="ri-yes">Yes, definitely</label>
+        <input type="radio" name="renewal_intent" id="ri-maybe" value="Maybe">
+        <label for="ri-maybe">Maybe</label>
+        <input type="radio" name="renewal_intent" id="ri-no" value="No">
+        <label for="ri-no">No</label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ── SECTION 4: OPEN FEEDBACK ── -->
+    <div class="section-label">Open Feedback</div>
+
+    <!-- Q14: What did you enjoy most -->
+    <div class="question-block">
+      <label class="q-label" for="q-best">What did you enjoy most about your experience?</label>
+      <textarea id="q-best" name="feedback_positive" placeholder="Tell us what stood out..."></textarea>
+    </div>
+
+    <!-- Q15: Area for improvement -->
+    <div class="question-block">
+      <label class="q-label" for="q-improve">Is there anything we could improve?</label>
+      <textarea id="q-improve" name="feedback_improve" placeholder="Your honest input helps us grow..."></textarea>
+    </div>
+
+    <!-- Q16: Additional comments -->
+    <div class="question-block">
+      <label class="q-label" for="q-comments">Any other comments or suggestions?</label>
+      <textarea id="q-comments" name="feedback_other" placeholder="Anything else on your mind..."></textarea>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+      <p class="submit-note">Your responses are confidential and will only be used to improve our services.</p>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS MESSAGE -->
+  <div id="success-msg">
+    <div class="check">✦</div>
+    <h2>Thank you for your feedback.</h2>
+    <p>Your input is invaluable to us. We look forward to welcoming you again at Katenar Business Club.</p>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('survey-form');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+  const data = {};
+
+  formData.forEach((value, key) => {
+    if (data[key]) {
+      data[key] = [].concat(data[key], value);
+    } else {
+      data[key] = value;
+    }
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycby-G50GNUG5JYTn1zCK9MXNgwxU_YmdrYg29tGwa60x79JsrrDYQGT0ZhuQTicGRXqv/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => {
+    form.style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  })
+  .catch(err => {
+    alert("Error sending survey");
+    console.error(err);
+  });
+});
+</script>
+
+</body>
+</html>
